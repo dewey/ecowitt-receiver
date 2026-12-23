@@ -107,3 +107,7 @@ go test ./...
 ```
 
 Set `TEST_DATABASE_URL` to a Postgres address to also run the database tests.
+
+## License
+
+[AGPL-3.0](LICENSE)
