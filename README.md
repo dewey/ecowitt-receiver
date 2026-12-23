@@ -4,6 +4,8 @@ This program saves the data of your Ecowitt weather station in your own Postgres
 
 It can also import old readings from Weather Underground, if your station has sent data there before.
 
+![The Grafana dashboard with temperature and rain of this year and last year](grafana/dashboard.png)
+
 ## What you need
 
 - An Ecowitt station that can upload to a custom server (called "Customized" in the Ecowitt app)
