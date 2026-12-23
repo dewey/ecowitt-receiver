@@ -1,0 +1,1940 @@
+{
+  "apiVersion": "dashboard.grafana.app/v1beta1",
+  "kind": "Dashboard",
+  "metadata": {
+    "name": "ecowitt-receiver"
+  },
+  "spec": {
+    "title": "Weather",
+    "description": "Data of an Ecowitt weather station. Source: github.com/dewey/ecowitt-receiver (grafana/ecowitt-receiver.json).",
+    "schemaVersion": 42,
+    "timezone": "Europe/Vienna",
+    "time": {
+      "from": "now-24h",
+      "to": "now"
+    },
+    "refresh": "1m",
+    "editable": true,
+    "graphTooltip": 1,
+    "fiscalYearStartMonth": 0,
+    "links": [],
+    "tags": [],
+    "annotations": {
+      "list": [
+        {
+          "builtIn": 1,
+          "datasource": {
+            "type": "grafana",
+            "uid": "-- Grafana --"
+          },
+          "enable": true,
+          "hide": true,
+          "iconColor": "rgba(0, 211, 255, 1)",
+          "name": "Annotations \u0026 Alerts",
+          "type": "dashboard"
+        }
+      ]
+    },
+    "templating": {
+      "list": [
+        {
+          "name": "datasource",
+          "type": "datasource",
+          "label": "Datasource",
+          "query": "grafana-postgresql-datasource",
+          "regex": "/^Weather$/",
+          "refresh": 1,
+          "hide": 2
+        }
+      ]
+    },
+    "panels": [
+      {
+        "id": 1,
+        "type": "row",
+        "title": "Now",
+        "collapsed": false,
+        "gridPos": {
+          "x": 0,
+          "y": 0,
+          "w": 24,
+          "h": 1
+        },
+        "panels": []
+      },
+      {
+        "id": 2,
+        "type": "stat",
+        "title": "Temperature",
+        "datasource": {
+          "type": "grafana-postgresql-datasource",
+          "uid": "${datasource}"
+        },
+        "gridPos": {
+          "x": 0,
+          "y": 1,
+          "w": 4,
+          "h": 5
+        },
+        "targets": [
+          {
+            "datasource": {
+              "type": "grafana-postgresql-datasource",
+              "uid": "${datasource}"
+            },
+            "editorMode": "code",
+            "format": "time_series",
+            "rawQuery": true,
+            "rawSql": "SELECT\n  $__timeGroupAlias(measured_at, $__interval),\n  avg(temp_out_c) AS \"Temperature\"\nFROM reading\nWHERE $__timeFilter(measured_at)\nGROUP BY 1\nORDER BY 1",
+            "refId": "A"
+          }
+        ],
+        "fieldConfig": {
+          "defaults": {
+            "mappings": [],
+            "color": {
+              "mode": "fixed",
+              "fixedColor": "orange"
+            },
+            "unit": "celsius",
+            "decimals": 1
+          },
+          "overrides": []
+        },
+        "options": {
+          "colorMode": "value",
+          "graphMode": "area",
+          "justifyMode": "auto",
+          "textMode": "value",
+          "reduceOptions": {
+            "calcs": [
+              "lastNotNull"
+            ],
+            "fields": "",
+            "values": false
+          }
+        },
+        "interval": "1m",
+        "timeFrom": "24h",
+        "hideTimeOverride": true
+      },
+      {
+        "id": 3,
+        "type": "stat",
+        "title": "Humidity",
+        "datasource": {
+          "type": "grafana-postgresql-datasource",
+          "uid": "${datasource}"
+        },
+        "gridPos": {
+          "x": 4,
+          "y": 1,
+          "w": 4,
+          "h": 5
+        },
+        "targets": [
+          {
+            "datasource": {
+              "type": "grafana-postgresql-datasource",
+              "uid": "${datasource}"
+            },
+            "editorMode": "code",
+            "format": "time_series",
+            "rawQuery": true,
+            "rawSql": "SELECT\n  $__timeGroupAlias(measured_at, $__interval),\n  avg(humidity_out_pct) AS \"Humidity\"\nFROM reading\nWHERE $__timeFilter(measured_at)\nGROUP BY 1\nORDER BY 1",
+            "refId": "A"
+          }
+        ],
+        "fieldConfig": {
+          "defaults": {
+            "mappings": [],
+            "color": {
+              "mode": "fixed",
+              "fixedColor": "blue"
+            },
+            "unit": "percent",
+            "decimals": 0
+          },
+          "overrides": []
+        },
+        "options": {
+          "colorMode": "value",
+          "graphMode": "area",
+          "justifyMode": "auto",
+          "textMode": "value",
+          "reduceOptions": {
+            "calcs": [
+              "lastNotNull"
+            ],
+            "fields": "",
+            "values": false
+          }
+        },
+        "interval": "1m",
+        "timeFrom": "24h",
+        "hideTimeOverride": true
+      },
+      {
+        "id": 4,
+        "type": "stat",
+        "title": "Pressure",
+        "datasource": {
+          "type": "grafana-postgresql-datasource",
+          "uid": "${datasource}"
+        },
+        "gridPos": {
+          "x": 8,
+          "y": 1,
+          "w": 4,
+          "h": 5
+        },
+        "targets": [
+          {
+            "datasource": {
+              "type": "grafana-postgresql-datasource",
+              "uid": "${datasource}"
+            },
+            "editorMode": "code",
+            "format": "time_series",
+            "rawQuery": true,
+            "rawSql": "SELECT\n  $__timeGroupAlias(measured_at, $__interval),\n  avg(pressure_rel_hpa) AS \"Pressure\"\nFROM reading\nWHERE $__timeFilter(measured_at)\nGROUP BY 1\nORDER BY 1",
+            "refId": "A"
+          }
+        ],
+        "fieldConfig": {
+          "defaults": {
+            "mappings": [],
+            "color": {
+              "mode": "fixed",
+              "fixedColor": "purple"
+            },
+            "unit": "pressurehpa",
+            "decimals": 0
+          },
+          "overrides": []
+        },
+        "options": {
+          "colorMode": "value",
+          "graphMode": "area",
+          "justifyMode": "auto",
+          "textMode": "value",
+          "reduceOptions": {
+            "calcs": [
+              "lastNotNull"
+            ],
+            "fields": "",
+            "values": false
+          }
+        },
+        "interval": "1m",
+        "timeFrom": "24h",
+        "hideTimeOverride": true
+      },
+      {
+        "id": 5,
+        "type": "stat",
+        "title": "Wind gust",
+        "datasource": {
+          "type": "grafana-postgresql-datasource",
+          "uid": "${datasource}"
+        },
+        "gridPos": {
+          "x": 12,
+          "y": 1,
+          "w": 4,
+          "h": 5
+        },
+        "targets": [
+          {
+            "datasource": {
+              "type": "grafana-postgresql-datasource",
+              "uid": "${datasource}"
+            },
+            "editorMode": "code",
+            "format": "time_series",
+            "rawQuery": true,
+            "rawSql": "SELECT\n  $__timeGroupAlias(measured_at, $__interval),\n  max(wind_gust_kmh) AS \"Wind gust\"\nFROM reading\nWHERE $__timeFilter(measured_at)\nGROUP BY 1\nORDER BY 1",
+            "refId": "A"
+          }
+        ],
+        "fieldConfig": {
+          "defaults": {
+            "mappings": [],
+            "color": {
+              "mode": "fixed",
+              "fixedColor": "green"
+            },
+            "unit": "velocitykmh",
+            "decimals": 1
+          },
+          "overrides": []
+        },
+        "options": {
+          "colorMode": "value",
+          "graphMode": "area",
+          "justifyMode": "auto",
+          "textMode": "value",
+          "reduceOptions": {
+            "calcs": [
+              "lastNotNull"
+            ],
+            "fields": "",
+            "values": false
+          }
+        },
+        "interval": "1m",
+        "timeFrom": "24h",
+        "hideTimeOverride": true
+      },
+      {
+        "id": 6,
+        "type": "stat",
+        "title": "Rain today",
+        "datasource": {
+          "type": "grafana-postgresql-datasource",
+          "uid": "${datasource}"
+        },
+        "gridPos": {
+          "x": 16,
+          "y": 1,
+          "w": 4,
+          "h": 5
+        },
+        "targets": [
+          {
+            "datasource": {
+              "type": "grafana-postgresql-datasource",
+              "uid": "${datasource}"
+            },
+            "editorMode": "code",
+            "format": "time_series",
+            "rawQuery": true,
+            "rawSql": "SELECT\n  $__timeGroupAlias(measured_at, $__interval),\n  max(rain_day_mm) AS \"Rain today\"\nFROM reading\nWHERE $__timeFilter(measured_at)\nGROUP BY 1\nORDER BY 1",
+            "refId": "A"
+          }
+        ],
+        "fieldConfig": {
+          "defaults": {
+            "mappings": [],
+            "color": {
+              "mode": "fixed",
+              "fixedColor": "blue"
+            },
+            "unit": "suffix:mm",
+            "decimals": 1
+          },
+          "overrides": []
+        },
+        "options": {
+          "colorMode": "value",
+          "graphMode": "area",
+          "justifyMode": "auto",
+          "textMode": "value",
+          "reduceOptions": {
+            "calcs": [
+              "lastNotNull"
+            ],
+            "fields": "",
+            "values": false
+          }
+        },
+        "interval": "1m",
+        "timeFrom": "24h",
+        "hideTimeOverride": true
+      },
+      {
+        "id": 7,
+        "type": "stat",
+        "title": "Sunlight",
+        "datasource": {
+          "type": "grafana-postgresql-datasource",
+          "uid": "${datasource}"
+        },
+        "gridPos": {
+          "x": 20,
+          "y": 1,
+          "w": 4,
+          "h": 5
+        },
+        "targets": [
+          {
+            "datasource": {
+              "type": "grafana-postgresql-datasource",
+              "uid": "${datasource}"
+            },
+            "editorMode": "code",
+            "format": "time_series",
+            "rawQuery": true,
+            "rawSql": "SELECT\n  $__timeGroupAlias(measured_at, $__interval),\n  avg(solar_radiation_wm2) AS \"Sunlight\"\nFROM reading\nWHERE $__timeFilter(measured_at)\nGROUP BY 1\nORDER BY 1",
+            "refId": "A"
+          }
+        ],
+        "fieldConfig": {
+          "defaults": {
+            "mappings": [],
+            "color": {
+              "mode": "fixed",
+              "fixedColor": "yellow"
+            },
+            "unit": "Wm2",
+            "decimals": 0
+          },
+          "overrides": []
+        },
+        "options": {
+          "colorMode": "value",
+          "graphMode": "area",
+          "justifyMode": "auto",
+          "textMode": "value",
+          "reduceOptions": {
+            "calcs": [
+              "lastNotNull"
+            ],
+            "fields": "",
+            "values": false
+          }
+        },
+        "interval": "1m",
+        "timeFrom": "24h",
+        "hideTimeOverride": true
+      },
+      {
+        "id": 8,
+        "type": "row",
+        "title": "This year and last year",
+        "collapsed": false,
+        "gridPos": {
+          "x": 0,
+          "y": 6,
+          "w": 24,
+          "h": 1
+        },
+        "panels": []
+      },
+      {
+        "id": 9,
+        "type": "timeseries",
+        "title": "Temperature, 7-day average",
+        "datasource": {
+          "type": "grafana-postgresql-datasource",
+          "uid": "${datasource}"
+        },
+        "gridPos": {
+          "x": 0,
+          "y": 7,
+          "w": 12,
+          "h": 9
+        },
+        "targets": [
+          {
+            "datasource": {
+              "type": "grafana-postgresql-datasource",
+              "uid": "${datasource}"
+            },
+            "editorMode": "code",
+            "format": "time_series",
+            "rawQuery": true,
+            "rawSql": "WITH days AS (\n  SELECT *, extract(year FROM day)::int AS y,\n    extract(year FROM now() AT TIME ZONE 'Europe/Vienna')::int AS this_year\n  FROM reading_day\n), smooth AS (\n  SELECT day, y, this_year,\n    avg(temp_avg_c) OVER (ORDER BY day RANGE BETWEEN '6 days' PRECEDING AND CURRENT ROW) AS temp\n  FROM days\n)\nSELECT (day + make_interval(years => this_year - y))::timestamp AT TIME ZONE 'Europe/Vienna' AS \"time\",\n  max(temp) FILTER (WHERE y = this_year - 1) AS \"Last year\",\n  max(temp) FILTER (WHERE y = this_year) AS \"This year\"\nFROM smooth\nWHERE y >= this_year - 1\nGROUP BY 1\nORDER BY 1",
+            "refId": "A"
+          }
+        ],
+        "fieldConfig": {
+          "defaults": {
+            "mappings": [],
+            "color": {
+              "mode": "palette-classic"
+            },
+            "unit": "celsius",
+            "decimals": 1,
+            "custom": {
+              "drawStyle": "line",
+              "lineWidth": 2,
+              "fillOpacity": 0,
+              "showPoints": "never",
+              "spanNulls": false
+            }
+          },
+          "overrides": [
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "Last year"
+              },
+              "properties": [
+                {
+                  "id": "color",
+                  "value": {
+                    "mode": "fixed",
+                    "fixedColor": "#8e8e8e"
+                  }
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "This year"
+              },
+              "properties": [
+                {
+                  "id": "color",
+                  "value": {
+                    "mode": "fixed",
+                    "fixedColor": "orange"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "options": {
+          "legend": {
+            "displayMode": "list",
+            "placement": "bottom",
+            "showLegend": true
+          },
+          "tooltip": {
+            "mode": "multi",
+            "sort": "none"
+          }
+        },
+        "description": "Since 1 January, whatever time range the dashboard shows.",
+        "timeFrom": "now/y",
+        "hideTimeOverride": true
+      },
+      {
+        "id": 10,
+        "type": "timeseries",
+        "title": "Rain since 1 January",
+        "datasource": {
+          "type": "grafana-postgresql-datasource",
+          "uid": "${datasource}"
+        },
+        "gridPos": {
+          "x": 12,
+          "y": 7,
+          "w": 12,
+          "h": 9
+        },
+        "targets": [
+          {
+            "datasource": {
+              "type": "grafana-postgresql-datasource",
+              "uid": "${datasource}"
+            },
+            "editorMode": "code",
+            "format": "time_series",
+            "rawQuery": true,
+            "rawSql": "WITH days AS (\n  SELECT *, extract(year FROM day)::int AS y,\n    extract(year FROM now() AT TIME ZONE 'Europe/Vienna')::int AS this_year\n  FROM reading_day\n), totals AS (\n  SELECT day, y, this_year, sum(rain_mm) OVER (PARTITION BY y ORDER BY day) AS rain\n  FROM days\n)\nSELECT (day + make_interval(years => this_year - y))::timestamp AT TIME ZONE 'Europe/Vienna' AS \"time\",\n  max(rain) FILTER (WHERE y = this_year - 1) AS \"Last year\",\n  max(rain) FILTER (WHERE y = this_year) AS \"This year\"\nFROM totals\nWHERE y >= this_year - 1\nGROUP BY 1\nORDER BY 1",
+            "refId": "A"
+          }
+        ],
+        "fieldConfig": {
+          "defaults": {
+            "mappings": [],
+            "color": {
+              "mode": "palette-classic"
+            },
+            "unit": "suffix:mm",
+            "decimals": 0,
+            "min": 0,
+            "custom": {
+              "drawStyle": "line",
+              "lineWidth": 2,
+              "fillOpacity": 0,
+              "showPoints": "never",
+              "spanNulls": false
+            }
+          },
+          "overrides": [
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "Last year"
+              },
+              "properties": [
+                {
+                  "id": "color",
+                  "value": {
+                    "mode": "fixed",
+                    "fixedColor": "#8e8e8e"
+                  }
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "This year"
+              },
+              "properties": [
+                {
+                  "id": "color",
+                  "value": {
+                    "mode": "fixed",
+                    "fixedColor": "blue"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "options": {
+          "legend": {
+            "displayMode": "list",
+            "placement": "bottom",
+            "showLegend": true
+          },
+          "tooltip": {
+            "mode": "multi",
+            "sort": "none"
+          }
+        },
+        "description": "Since 1 January, whatever time range the dashboard shows.",
+        "timeFrom": "now/y",
+        "hideTimeOverride": true
+      },
+      {
+        "id": 11,
+        "type": "barchart",
+        "title": "Average temperature per month",
+        "datasource": {
+          "type": "grafana-postgresql-datasource",
+          "uid": "${datasource}"
+        },
+        "gridPos": {
+          "x": 0,
+          "y": 16,
+          "w": 12,
+          "h": 8
+        },
+        "targets": [
+          {
+            "datasource": {
+              "type": "grafana-postgresql-datasource",
+              "uid": "${datasource}"
+            },
+            "editorMode": "code",
+            "format": "table",
+            "rawQuery": true,
+            "rawSql": "WITH days AS (\n  SELECT *, extract(year FROM day)::int AS y,\n    extract(year FROM now() AT TIME ZONE 'Europe/Vienna')::int AS this_year\n  FROM reading_day\n)\nSELECT to_char(make_date(2000, extract(month FROM day)::int, 1), 'Mon') AS month,\n  avg(temp_avg_c) FILTER (WHERE y = this_year - 1) AS \"Last year\",\n  avg(temp_avg_c) FILTER (WHERE y = this_year) AS \"This year\"\nFROM days\nWHERE y >= this_year - 1\nGROUP BY extract(month FROM day)\nORDER BY extract(month FROM day)",
+            "refId": "A"
+          }
+        ],
+        "fieldConfig": {
+          "defaults": {
+            "mappings": [],
+            "color": {
+              "mode": "palette-classic"
+            },
+            "unit": "celsius",
+            "decimals": 1,
+            "custom": {
+              "fillOpacity": 80,
+              "lineWidth": 0
+            }
+          },
+          "overrides": [
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "Last year"
+              },
+              "properties": [
+                {
+                  "id": "color",
+                  "value": {
+                    "mode": "fixed",
+                    "fixedColor": "#8e8e8e"
+                  }
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "This year"
+              },
+              "properties": [
+                {
+                  "id": "color",
+                  "value": {
+                    "mode": "fixed",
+                    "fixedColor": "orange"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "options": {
+          "xField": "month",
+          "orientation": "vertical",
+          "groupWidth": 0.75,
+          "barWidth": 0.95,
+          "showValue": "never",
+          "stacking": "none",
+          "legend": {
+            "displayMode": "list",
+            "placement": "bottom",
+            "showLegend": true
+          },
+          "tooltip": {
+            "mode": "multi",
+            "sort": "none"
+          }
+        }
+      },
+      {
+        "id": 12,
+        "type": "barchart",
+        "title": "Rain per month",
+        "datasource": {
+          "type": "grafana-postgresql-datasource",
+          "uid": "${datasource}"
+        },
+        "gridPos": {
+          "x": 12,
+          "y": 16,
+          "w": 12,
+          "h": 8
+        },
+        "targets": [
+          {
+            "datasource": {
+              "type": "grafana-postgresql-datasource",
+              "uid": "${datasource}"
+            },
+            "editorMode": "code",
+            "format": "table",
+            "rawQuery": true,
+            "rawSql": "WITH days AS (\n  SELECT *, extract(year FROM day)::int AS y,\n    extract(year FROM now() AT TIME ZONE 'Europe/Vienna')::int AS this_year\n  FROM reading_day\n)\nSELECT to_char(make_date(2000, extract(month FROM day)::int, 1), 'Mon') AS month,\n  sum(rain_mm) FILTER (WHERE y = this_year - 1) AS \"Last year\",\n  sum(rain_mm) FILTER (WHERE y = this_year) AS \"This year\"\nFROM days\nWHERE y >= this_year - 1\nGROUP BY extract(month FROM day)\nORDER BY extract(month FROM day)",
+            "refId": "A"
+          }
+        ],
+        "fieldConfig": {
+          "defaults": {
+            "mappings": [],
+            "color": {
+              "mode": "palette-classic"
+            },
+            "unit": "suffix:mm",
+            "decimals": 0,
+            "custom": {
+              "fillOpacity": 80,
+              "lineWidth": 0
+            }
+          },
+          "overrides": [
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "Last year"
+              },
+              "properties": [
+                {
+                  "id": "color",
+                  "value": {
+                    "mode": "fixed",
+                    "fixedColor": "#8e8e8e"
+                  }
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "This year"
+              },
+              "properties": [
+                {
+                  "id": "color",
+                  "value": {
+                    "mode": "fixed",
+                    "fixedColor": "blue"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "options": {
+          "xField": "month",
+          "orientation": "vertical",
+          "groupWidth": 0.75,
+          "barWidth": 0.95,
+          "showValue": "never",
+          "stacking": "none",
+          "legend": {
+            "displayMode": "list",
+            "placement": "bottom",
+            "showLegend": true
+          },
+          "tooltip": {
+            "mode": "multi",
+            "sort": "none"
+          }
+        }
+      },
+      {
+        "id": 13,
+        "type": "table",
+        "title": "Each year up to today's date",
+        "datasource": {
+          "type": "grafana-postgresql-datasource",
+          "uid": "${datasource}"
+        },
+        "gridPos": {
+          "x": 0,
+          "y": 24,
+          "w": 24,
+          "h": 6
+        },
+        "targets": [
+          {
+            "datasource": {
+              "type": "grafana-postgresql-datasource",
+              "uid": "${datasource}"
+            },
+            "editorMode": "code",
+            "format": "table",
+            "rawQuery": true,
+            "rawSql": "SELECT extract(year FROM day)::int::text AS \"Year\",\n  avg(temp_avg_c) AS \"Average\",\n  min(temp_min_c) AS \"Coldest\",\n  max(temp_max_c) AS \"Warmest\",\n  count(*) FILTER (WHERE temp_min_c < 0) AS \"Frost days\",\n  sum(rain_mm) AS \"Rain\",\n  max(rain_mm) AS \"Wettest day\",\n  count(*) FILTER (WHERE rain_mm >= 1) AS \"Rain days\",\n  max(wind_gust_max_kmh) AS \"Strongest gust\",\n  count(*) AS \"Days with data\"\nFROM reading_day\nWHERE to_char(day, 'MMDD') <= to_char(now() AT TIME ZONE 'Europe/Vienna', 'MMDD')\nGROUP BY 1\nORDER BY 1 DESC",
+            "refId": "A"
+          }
+        ],
+        "fieldConfig": {
+          "defaults": {
+            "mappings": [],
+            "color": {
+              "mode": "palette-classic"
+            },
+            "custom": {
+              "align": "right"
+            }
+          },
+          "overrides": [
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "Year"
+              },
+              "properties": [
+                {
+                  "id": "custom.align",
+                  "value": "left"
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "Average"
+              },
+              "properties": [
+                {
+                  "id": "unit",
+                  "value": "celsius"
+                },
+                {
+                  "id": "decimals",
+                  "value": 1
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "Coldest"
+              },
+              "properties": [
+                {
+                  "id": "unit",
+                  "value": "celsius"
+                },
+                {
+                  "id": "decimals",
+                  "value": 1
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "Warmest"
+              },
+              "properties": [
+                {
+                  "id": "unit",
+                  "value": "celsius"
+                },
+                {
+                  "id": "decimals",
+                  "value": 1
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "Rain"
+              },
+              "properties": [
+                {
+                  "id": "unit",
+                  "value": "suffix:mm"
+                },
+                {
+                  "id": "decimals",
+                  "value": 1
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "Wettest day"
+              },
+              "properties": [
+                {
+                  "id": "unit",
+                  "value": "suffix:mm"
+                },
+                {
+                  "id": "decimals",
+                  "value": 1
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "Strongest gust"
+              },
+              "properties": [
+                {
+                  "id": "unit",
+                  "value": "velocitykmh"
+                },
+                {
+                  "id": "decimals",
+                  "value": 0
+                }
+              ]
+            }
+          ]
+        },
+        "options": {
+          "showHeader": true,
+          "cellHeight": "sm"
+        },
+        "description": "A frost day goes below 0 °C. A rain day has at least 1 mm. A year with fewer days of data has too little rain here."
+      },
+      {
+        "id": 14,
+        "type": "row",
+        "title": "Selected time range",
+        "collapsed": false,
+        "gridPos": {
+          "x": 0,
+          "y": 30,
+          "w": 24,
+          "h": 1
+        },
+        "panels": []
+      },
+      {
+        "id": 15,
+        "type": "timeseries",
+        "title": "Temperature and a year earlier",
+        "datasource": {
+          "type": "grafana-postgresql-datasource",
+          "uid": "${datasource}"
+        },
+        "gridPos": {
+          "x": 0,
+          "y": 31,
+          "w": 12,
+          "h": 9
+        },
+        "targets": [
+          {
+            "datasource": {
+              "type": "grafana-postgresql-datasource",
+              "uid": "${datasource}"
+            },
+            "editorMode": "code",
+            "format": "time_series",
+            "rawQuery": true,
+            "rawSql": "SELECT\n  $__timeGroupAlias(measured_at + interval '1 year', $__interval),\n  avg(temp_out_c) AS \"A year earlier\"\nFROM reading\nWHERE measured_at BETWEEN $__timeFrom()::timestamptz - interval '1 year'\n  AND $__timeTo()::timestamptz - interval '1 year'\nGROUP BY 1\nORDER BY 1",
+            "refId": "A"
+          },
+          {
+            "datasource": {
+              "type": "grafana-postgresql-datasource",
+              "uid": "${datasource}"
+            },
+            "editorMode": "code",
+            "format": "time_series",
+            "rawQuery": true,
+            "rawSql": "SELECT\n  $__timeGroupAlias(measured_at, $__interval),\n  avg(temp_out_c) AS \"Temperature\"\nFROM reading\nWHERE $__timeFilter(measured_at)\nGROUP BY 1\nORDER BY 1",
+            "refId": "B"
+          }
+        ],
+        "fieldConfig": {
+          "defaults": {
+            "mappings": [],
+            "color": {
+              "mode": "palette-classic"
+            },
+            "unit": "celsius",
+            "decimals": 1,
+            "custom": {
+              "drawStyle": "line",
+              "lineWidth": 2,
+              "fillOpacity": 0,
+              "showPoints": "never",
+              "spanNulls": 3600000
+            }
+          },
+          "overrides": [
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "A year earlier"
+              },
+              "properties": [
+                {
+                  "id": "color",
+                  "value": {
+                    "mode": "fixed",
+                    "fixedColor": "#8e8e8e"
+                  }
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "Temperature"
+              },
+              "properties": [
+                {
+                  "id": "color",
+                  "value": {
+                    "mode": "fixed",
+                    "fixedColor": "orange"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "options": {
+          "legend": {
+            "displayMode": "list",
+            "placement": "bottom",
+            "showLegend": true
+          },
+          "tooltip": {
+            "mode": "multi",
+            "sort": "none"
+          }
+        },
+        "description": "The gray line shows the same dates one year earlier.",
+        "interval": "1m"
+      },
+      {
+        "id": 16,
+        "type": "timeseries",
+        "title": "Rain",
+        "datasource": {
+          "type": "grafana-postgresql-datasource",
+          "uid": "${datasource}"
+        },
+        "gridPos": {
+          "x": 12,
+          "y": 31,
+          "w": 12,
+          "h": 9
+        },
+        "targets": [
+          {
+            "datasource": {
+              "type": "grafana-postgresql-datasource",
+              "uid": "${datasource}"
+            },
+            "editorMode": "code",
+            "format": "time_series",
+            "rawQuery": true,
+            "rawSql": "SELECT\n  $__timeGroupAlias(measured_at, $__interval),\n  max(rain_day_mm) AS \"Today so far\",\n  max(rain_rate_mmh) AS \"Rate\"\nFROM reading\nWHERE $__timeFilter(measured_at)\nGROUP BY 1\nORDER BY 1",
+            "refId": "A"
+          }
+        ],
+        "fieldConfig": {
+          "defaults": {
+            "mappings": [],
+            "color": {
+              "mode": "palette-classic"
+            },
+            "unit": "suffix:mm",
+            "decimals": 1,
+            "min": 0,
+            "custom": {
+              "drawStyle": "line",
+              "lineWidth": 2,
+              "fillOpacity": 8,
+              "showPoints": "never",
+              "spanNulls": 3600000
+            }
+          },
+          "overrides": [
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "Today so far"
+              },
+              "properties": [
+                {
+                  "id": "color",
+                  "value": {
+                    "mode": "fixed",
+                    "fixedColor": "blue"
+                  }
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "Rate"
+              },
+              "properties": [
+                {
+                  "id": "color",
+                  "value": {
+                    "mode": "fixed",
+                    "fixedColor": "light-blue"
+                  }
+                },
+                {
+                  "id": "unit",
+                  "value": "mm/h"
+                },
+                {
+                  "id": "custom.axisPlacement",
+                  "value": "right"
+                },
+                {
+                  "id": "custom.fillOpacity",
+                  "value": 0
+                }
+              ]
+            }
+          ]
+        },
+        "options": {
+          "legend": {
+            "displayMode": "list",
+            "placement": "bottom",
+            "showLegend": true
+          },
+          "tooltip": {
+            "mode": "multi",
+            "sort": "none"
+          }
+        },
+        "interval": "1m"
+      },
+      {
+        "id": 17,
+        "type": "timeseries",
+        "title": "Temperature and dew point",
+        "datasource": {
+          "type": "grafana-postgresql-datasource",
+          "uid": "${datasource}"
+        },
+        "gridPos": {
+          "x": 0,
+          "y": 40,
+          "w": 8,
+          "h": 8
+        },
+        "targets": [
+          {
+            "datasource": {
+              "type": "grafana-postgresql-datasource",
+              "uid": "${datasource}"
+            },
+            "editorMode": "code",
+            "format": "time_series",
+            "rawQuery": true,
+            "rawSql": "SELECT\n  $__timeGroupAlias(measured_at, $__interval),\n  avg(temp_out_c) AS \"Temperature\",\n  243.04 * (ln(nullif(avg(humidity_out_pct), 0) / 100) + 17.625 * avg(temp_out_c) / (243.04 + avg(temp_out_c))) / (17.625 - ln(nullif(avg(humidity_out_pct), 0) / 100) - 17.625 * avg(temp_out_c) / (243.04 + avg(temp_out_c))) AS \"Dew point\"\nFROM reading\nWHERE $__timeFilter(measured_at)\nGROUP BY 1\nORDER BY 1",
+            "refId": "A"
+          }
+        ],
+        "fieldConfig": {
+          "defaults": {
+            "mappings": [],
+            "color": {
+              "mode": "palette-classic"
+            },
+            "unit": "celsius",
+            "decimals": 1,
+            "custom": {
+              "drawStyle": "line",
+              "lineWidth": 2,
+              "fillOpacity": 0,
+              "showPoints": "never",
+              "spanNulls": 3600000
+            }
+          },
+          "overrides": [
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "Temperature"
+              },
+              "properties": [
+                {
+                  "id": "color",
+                  "value": {
+                    "mode": "fixed",
+                    "fixedColor": "orange"
+                  }
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "Dew point"
+              },
+              "properties": [
+                {
+                  "id": "color",
+                  "value": {
+                    "mode": "fixed",
+                    "fixedColor": "blue"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "options": {
+          "legend": {
+            "displayMode": "list",
+            "placement": "bottom",
+            "showLegend": true
+          },
+          "tooltip": {
+            "mode": "multi",
+            "sort": "none"
+          }
+        },
+        "interval": "1m"
+      },
+      {
+        "id": 18,
+        "type": "timeseries",
+        "title": "Humidity",
+        "datasource": {
+          "type": "grafana-postgresql-datasource",
+          "uid": "${datasource}"
+        },
+        "gridPos": {
+          "x": 8,
+          "y": 40,
+          "w": 8,
+          "h": 8
+        },
+        "targets": [
+          {
+            "datasource": {
+              "type": "grafana-postgresql-datasource",
+              "uid": "${datasource}"
+            },
+            "editorMode": "code",
+            "format": "time_series",
+            "rawQuery": true,
+            "rawSql": "SELECT\n  $__timeGroupAlias(measured_at, $__interval),\n  avg(humidity_out_pct) AS \"Humidity\"\nFROM reading\nWHERE $__timeFilter(measured_at)\nGROUP BY 1\nORDER BY 1",
+            "refId": "A"
+          }
+        ],
+        "fieldConfig": {
+          "defaults": {
+            "mappings": [],
+            "color": {
+              "mode": "fixed",
+              "fixedColor": "blue"
+            },
+            "unit": "percent",
+            "decimals": 0,
+            "min": 0,
+            "max": 100,
+            "custom": {
+              "drawStyle": "line",
+              "lineWidth": 2,
+              "fillOpacity": 8,
+              "showPoints": "never",
+              "spanNulls": 3600000
+            }
+          },
+          "overrides": []
+        },
+        "options": {
+          "legend": {
+            "displayMode": "list",
+            "placement": "bottom",
+            "showLegend": true
+          },
+          "tooltip": {
+            "mode": "multi",
+            "sort": "none"
+          }
+        },
+        "interval": "1m"
+      },
+      {
+        "id": 19,
+        "type": "timeseries",
+        "title": "Pressure",
+        "datasource": {
+          "type": "grafana-postgresql-datasource",
+          "uid": "${datasource}"
+        },
+        "gridPos": {
+          "x": 16,
+          "y": 40,
+          "w": 8,
+          "h": 8
+        },
+        "targets": [
+          {
+            "datasource": {
+              "type": "grafana-postgresql-datasource",
+              "uid": "${datasource}"
+            },
+            "editorMode": "code",
+            "format": "time_series",
+            "rawQuery": true,
+            "rawSql": "SELECT\n  $__timeGroupAlias(measured_at, $__interval),\n  avg(pressure_rel_hpa) AS \"Pressure\"\nFROM reading\nWHERE $__timeFilter(measured_at)\nGROUP BY 1\nORDER BY 1",
+            "refId": "A"
+          }
+        ],
+        "fieldConfig": {
+          "defaults": {
+            "mappings": [],
+            "color": {
+              "mode": "fixed",
+              "fixedColor": "purple"
+            },
+            "unit": "pressurehpa",
+            "decimals": 0,
+            "custom": {
+              "drawStyle": "line",
+              "lineWidth": 2,
+              "fillOpacity": 0,
+              "showPoints": "never",
+              "spanNulls": 3600000
+            }
+          },
+          "overrides": []
+        },
+        "options": {
+          "legend": {
+            "displayMode": "list",
+            "placement": "bottom",
+            "showLegend": true
+          },
+          "tooltip": {
+            "mode": "multi",
+            "sort": "none"
+          }
+        },
+        "interval": "1m"
+      },
+      {
+        "id": 20,
+        "type": "timeseries",
+        "title": "Wind",
+        "datasource": {
+          "type": "grafana-postgresql-datasource",
+          "uid": "${datasource}"
+        },
+        "gridPos": {
+          "x": 0,
+          "y": 48,
+          "w": 8,
+          "h": 8
+        },
+        "targets": [
+          {
+            "datasource": {
+              "type": "grafana-postgresql-datasource",
+              "uid": "${datasource}"
+            },
+            "editorMode": "code",
+            "format": "time_series",
+            "rawQuery": true,
+            "rawSql": "SELECT\n  $__timeGroupAlias(measured_at, $__interval),\n  avg(wind_speed_kmh) AS \"Speed\",\n  max(wind_gust_kmh) AS \"Gust\"\nFROM reading\nWHERE $__timeFilter(measured_at)\nGROUP BY 1\nORDER BY 1",
+            "refId": "A"
+          }
+        ],
+        "fieldConfig": {
+          "defaults": {
+            "mappings": [],
+            "color": {
+              "mode": "palette-classic"
+            },
+            "unit": "velocitykmh",
+            "decimals": 1,
+            "min": 0,
+            "custom": {
+              "drawStyle": "line",
+              "lineWidth": 2,
+              "fillOpacity": 8,
+              "showPoints": "never",
+              "spanNulls": 3600000
+            }
+          },
+          "overrides": [
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "Speed"
+              },
+              "properties": [
+                {
+                  "id": "color",
+                  "value": {
+                    "mode": "fixed",
+                    "fixedColor": "green"
+                  }
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "Gust"
+              },
+              "properties": [
+                {
+                  "id": "color",
+                  "value": {
+                    "mode": "fixed",
+                    "fixedColor": "yellow"
+                  }
+                },
+                {
+                  "id": "custom.fillOpacity",
+                  "value": 0
+                },
+                {
+                  "id": "custom.lineWidth",
+                  "value": 1
+                }
+              ]
+            }
+          ]
+        },
+        "options": {
+          "legend": {
+            "displayMode": "list",
+            "placement": "bottom",
+            "showLegend": true
+          },
+          "tooltip": {
+            "mode": "multi",
+            "sort": "none"
+          }
+        },
+        "interval": "1m"
+      },
+      {
+        "id": 21,
+        "type": "timeseries",
+        "title": "Wind direction",
+        "datasource": {
+          "type": "grafana-postgresql-datasource",
+          "uid": "${datasource}"
+        },
+        "gridPos": {
+          "x": 8,
+          "y": 48,
+          "w": 8,
+          "h": 8
+        },
+        "targets": [
+          {
+            "datasource": {
+              "type": "grafana-postgresql-datasource",
+              "uid": "${datasource}"
+            },
+            "editorMode": "code",
+            "format": "time_series",
+            "rawQuery": true,
+            "rawSql": "SELECT\n  $__timeGroupAlias(measured_at, $__interval),\n  degrees(atan2(avg(sind(wind_dir_deg)), avg(cosd(wind_dir_deg))))::numeric::int + CASE WHEN atan2(avg(sind(wind_dir_deg)), avg(cosd(wind_dir_deg))) < 0 THEN 360 ELSE 0 END AS \"Direction\"\nFROM reading\nWHERE $__timeFilter(measured_at)\nGROUP BY 1\nORDER BY 1",
+            "refId": "A"
+          }
+        ],
+        "fieldConfig": {
+          "defaults": {
+            "mappings": [],
+            "color": {
+              "mode": "fixed",
+              "fixedColor": "green"
+            },
+            "unit": "degree",
+            "decimals": 0,
+            "min": 0,
+            "max": 360,
+            "custom": {
+              "drawStyle": "points",
+              "pointSize": 4,
+              "showPoints": "always"
+            }
+          },
+          "overrides": []
+        },
+        "options": {
+          "legend": {
+            "displayMode": "list",
+            "placement": "bottom",
+            "showLegend": true
+          },
+          "tooltip": {
+            "mode": "multi",
+            "sort": "none"
+          }
+        },
+        "description": "Where the wind comes from: 0° is north, 90° east, 180° south, 270° west.",
+        "interval": "1m"
+      },
+      {
+        "id": 22,
+        "type": "timeseries",
+        "title": "Sunlight and UV",
+        "datasource": {
+          "type": "grafana-postgresql-datasource",
+          "uid": "${datasource}"
+        },
+        "gridPos": {
+          "x": 16,
+          "y": 48,
+          "w": 8,
+          "h": 8
+        },
+        "targets": [
+          {
+            "datasource": {
+              "type": "grafana-postgresql-datasource",
+              "uid": "${datasource}"
+            },
+            "editorMode": "code",
+            "format": "time_series",
+            "rawQuery": true,
+            "rawSql": "SELECT\n  $__timeGroupAlias(measured_at, $__interval),\n  avg(solar_radiation_wm2) AS \"Sunlight\",\n  max(uv_index) AS \"UV index\"\nFROM reading\nWHERE $__timeFilter(measured_at)\nGROUP BY 1\nORDER BY 1",
+            "refId": "A"
+          }
+        ],
+        "fieldConfig": {
+          "defaults": {
+            "mappings": [],
+            "color": {
+              "mode": "palette-classic"
+            },
+            "unit": "Wm2",
+            "decimals": 0,
+            "min": 0,
+            "custom": {
+              "drawStyle": "line",
+              "lineWidth": 2,
+              "fillOpacity": 8,
+              "showPoints": "never",
+              "spanNulls": 3600000
+            }
+          },
+          "overrides": [
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "Sunlight"
+              },
+              "properties": [
+                {
+                  "id": "color",
+                  "value": {
+                    "mode": "fixed",
+                    "fixedColor": "yellow"
+                  }
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "UV index"
+              },
+              "properties": [
+                {
+                  "id": "color",
+                  "value": {
+                    "mode": "fixed",
+                    "fixedColor": "purple"
+                  }
+                },
+                {
+                  "id": "unit",
+                  "value": "none"
+                },
+                {
+                  "id": "custom.axisPlacement",
+                  "value": "right"
+                },
+                {
+                  "id": "custom.fillOpacity",
+                  "value": 0
+                },
+                {
+                  "id": "decimals",
+                  "value": 1
+                }
+              ]
+            }
+          ]
+        },
+        "options": {
+          "legend": {
+            "displayMode": "list",
+            "placement": "bottom",
+            "showLegend": true
+          },
+          "tooltip": {
+            "mode": "multi",
+            "sort": "none"
+          }
+        },
+        "interval": "1m"
+      },
+      {
+        "id": 23,
+        "type": "timeseries",
+        "title": "Indoor",
+        "datasource": {
+          "type": "grafana-postgresql-datasource",
+          "uid": "${datasource}"
+        },
+        "gridPos": {
+          "x": 0,
+          "y": 56,
+          "w": 12,
+          "h": 8
+        },
+        "targets": [
+          {
+            "datasource": {
+              "type": "grafana-postgresql-datasource",
+              "uid": "${datasource}"
+            },
+            "editorMode": "code",
+            "format": "time_series",
+            "rawQuery": true,
+            "rawSql": "SELECT\n  $__timeGroupAlias(measured_at, $__interval),\n  avg(temp_in_c) AS \"Temperature\",\n  avg(humidity_in_pct) AS \"Humidity\"\nFROM reading\nWHERE $__timeFilter(measured_at)\nGROUP BY 1\nORDER BY 1",
+            "refId": "A"
+          }
+        ],
+        "fieldConfig": {
+          "defaults": {
+            "mappings": [],
+            "color": {
+              "mode": "palette-classic"
+            },
+            "unit": "celsius",
+            "decimals": 1,
+            "custom": {
+              "drawStyle": "line",
+              "lineWidth": 2,
+              "fillOpacity": 0,
+              "showPoints": "never",
+              "spanNulls": 3600000
+            }
+          },
+          "overrides": [
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "Temperature"
+              },
+              "properties": [
+                {
+                  "id": "color",
+                  "value": {
+                    "mode": "fixed",
+                    "fixedColor": "orange"
+                  }
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "Humidity"
+              },
+              "properties": [
+                {
+                  "id": "color",
+                  "value": {
+                    "mode": "fixed",
+                    "fixedColor": "blue"
+                  }
+                },
+                {
+                  "id": "unit",
+                  "value": "percent"
+                },
+                {
+                  "id": "decimals",
+                  "value": 0
+                },
+                {
+                  "id": "custom.axisPlacement",
+                  "value": "right"
+                }
+              ]
+            }
+          ]
+        },
+        "options": {
+          "legend": {
+            "displayMode": "list",
+            "placement": "bottom",
+            "showLegend": true
+          },
+          "tooltip": {
+            "mode": "multi",
+            "sort": "none"
+          }
+        },
+        "description": "Only from our own uploads. Weather Underground has no indoor data.",
+        "interval": "1m"
+      },
+      {
+        "id": 24,
+        "type": "table",
+        "title": "Everything in the last upload",
+        "datasource": {
+          "type": "grafana-postgresql-datasource",
+          "uid": "${datasource}"
+        },
+        "gridPos": {
+          "x": 12,
+          "y": 56,
+          "w": 12,
+          "h": 8
+        },
+        "targets": [
+          {
+            "datasource": {
+              "type": "grafana-postgresql-datasource",
+              "uid": "${datasource}"
+            },
+            "editorMode": "code",
+            "format": "table",
+            "rawQuery": true,
+            "rawSql": "SELECT key AS \"Field\", value AS \"Value\"\nFROM (SELECT raw FROM reading WHERE source = 'station' ORDER BY measured_at DESC LIMIT 1) AS latest,\n  jsonb_each_text(raw)\nORDER BY key",
+            "refId": "A"
+          }
+        ],
+        "fieldConfig": {
+          "defaults": {
+            "mappings": [],
+            "color": {
+              "mode": "palette-classic"
+            }
+          },
+          "overrides": []
+        },
+        "options": {
+          "showHeader": true,
+          "cellHeight": "sm"
+        },
+        "description": "As the station sent it, in its own units. Includes sensors and batteries that have no panel."
+      },
+      {
+        "id": 25,
+        "type": "row",
+        "title": "Data",
+        "collapsed": false,
+        "gridPos": {
+          "x": 0,
+          "y": 64,
+          "w": 24,
+          "h": 1
+        },
+        "panels": []
+      },
+      {
+        "id": 26,
+        "type": "stat",
+        "title": "Last upload",
+        "datasource": {
+          "type": "grafana-postgresql-datasource",
+          "uid": "${datasource}"
+        },
+        "gridPos": {
+          "x": 0,
+          "y": 65,
+          "w": 6,
+          "h": 7
+        },
+        "targets": [
+          {
+            "datasource": {
+              "type": "grafana-postgresql-datasource",
+              "uid": "${datasource}"
+            },
+            "editorMode": "code",
+            "format": "table",
+            "rawQuery": true,
+            "rawSql": "SELECT extract(epoch FROM now() - max(measured_at)) AS \"Age\" FROM reading WHERE source = 'station'",
+            "refId": "A"
+          }
+        ],
+        "fieldConfig": {
+          "defaults": {
+            "mappings": [],
+            "color": {
+              "mode": "thresholds"
+            },
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {
+                  "color": "green",
+                  "value": null
+                },
+                {
+                  "color": "red",
+                  "value": 900
+                }
+              ]
+            },
+            "unit": "s",
+            "decimals": 0
+          },
+          "overrides": []
+        },
+        "options": {
+          "colorMode": "value",
+          "graphMode": "none",
+          "textMode": "value",
+          "reduceOptions": {
+            "calcs": [
+              "lastNotNull"
+            ],
+            "fields": "",
+            "values": false
+          }
+        },
+        "description": "Time since the last reading from the station. Red after 15 minutes."
+      },
+      {
+        "id": 27,
+        "type": "timeseries",
+        "title": "Readings per day",
+        "datasource": {
+          "type": "grafana-postgresql-datasource",
+          "uid": "${datasource}"
+        },
+        "gridPos": {
+          "x": 6,
+          "y": 65,
+          "w": 18,
+          "h": 7
+        },
+        "targets": [
+          {
+            "datasource": {
+              "type": "grafana-postgresql-datasource",
+              "uid": "${datasource}"
+            },
+            "editorMode": "code",
+            "format": "time_series",
+            "rawQuery": true,
+            "rawSql": "SELECT date_trunc('day', measured_at, 'Europe/Vienna') AS \"time\",\n  count(*) FILTER (WHERE source = 'station') AS \"Station\",\n  count(*) FILTER (WHERE source = 'wunderground') AS \"Weather Underground\"\nFROM reading\nWHERE $__timeFilter(measured_at)\nGROUP BY 1\nORDER BY 1",
+            "refId": "A"
+          }
+        ],
+        "fieldConfig": {
+          "defaults": {
+            "mappings": [],
+            "color": {
+              "mode": "palette-classic"
+            },
+            "unit": "none",
+            "decimals": 0,
+            "min": 0,
+            "custom": {
+              "drawStyle": "bars",
+              "fillOpacity": 80,
+              "lineWidth": 0,
+              "barAlignment": 1,
+              "stacking": {
+                "mode": "normal",
+                "group": "A"
+              }
+            }
+          },
+          "overrides": [
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "Station"
+              },
+              "properties": [
+                {
+                  "id": "color",
+                  "value": {
+                    "mode": "fixed",
+                    "fixedColor": "green"
+                  }
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "Weather Underground"
+              },
+              "properties": [
+                {
+                  "id": "color",
+                  "value": {
+                    "mode": "fixed",
+                    "fixedColor": "#8e8e8e"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "options": {
+          "legend": {
+            "displayMode": "list",
+            "placement": "bottom",
+            "showLegend": true
+          },
+          "tooltip": {
+            "mode": "multi",
+            "sort": "none"
+          }
+        },
+        "interval": "1d",
+        "timeFrom": "30d"
+      }
+    ]
+  }
+}

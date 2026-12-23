@@ -1,0 +1,30 @@
+# ecowitt-receiver, scraped as job "ecowitt-receiver" on port 9090.
+groups:
+  - name: ecowitt_receiver_alerts
+    rules:
+      - alert: EcowittReceiverDown
+        expr: up{job="ecowitt-receiver"} == 0
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Weather receiver is down"
+          description: "Prometheus could not scrape ecowitt-receiver for 5 minutes. Check its container and logs."
+
+      # Counts over 12 hours, so a restart of the receiver does not reset the wait.
+      - alert: EcowittNoUploads
+        expr: increase(ecowitt_receiver_uploads_total{job="ecowitt-receiver",result="stored"}[12h]) == 0
+        for: 15m
+        labels:
+          severity: warning
+        annotations:
+          summary: "No weather data for 12 hours"
+          description: "No reading from the weather station was stored in the last 12 hours. Check the station's Wi-Fi and its Customized upload settings, then the receiver's logs for rejected uploads."
+
+      - alert: EcowittStoreErrors
+        expr: increase(ecowitt_receiver_uploads_total{job="ecowitt-receiver",result="error"}[15m]) > 2
+        labels:
+          severity: warning
+        annotations:
+          summary: "The weather receiver cannot store uploads"
+          description: "{{ printf \"%.0f\" $value }} uploads failed to save in the last 15 minutes. Check the Postgres connection."
